@@ -2,7 +2,7 @@
 
 Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Toolkit*](https://sites.google.com/view/coastal-climate-science) (CCSAE) [explainers](https://sites.google.com/view/coastal-climate-science/explainers).
 
-## Version 0.1
+## Version 0.7
 
 The process of developing this `<div>` is as follows:
 
@@ -10,10 +10,10 @@ The process of developing this `<div>` is as follows:
 
 ## Code
 
-The generated `<div>` suitable for embedding in a [Google site](https://sites.google.com/) can be found in raw form [here](https://raw.githubusercontent.com/dcpetty/ccct/refs/heads/main/ccct.html) [ADD NOTE ABOUT WP] and is shown below:
+The generated `<div>` suitable for embedding in a [Google site](https://sites.google.com/) can be found in raw form [here](https://raw.githubusercontent.com/dcpetty/ccct/refs/heads/main/ccct.html) [ADD NOTE ABOUT <IFRAME IN WP] and is shown below:
 
 ```html
-<!-- https://dcpetty.dev/ccct/ v0.1 -->
+<!-- https://dcpetty.dev/ccct/ v0.7 -->
 <div>
 <map name="ccct-map">
   <area shape="rect" coords="135,010,510,060"
@@ -88,11 +88,11 @@ The generated `<div>` suitable for embedding in a [Google site](https://sites.go
   const uri = `https://dcpetty.dev/ccct/images/v2/ccct`, ext = `.png`;
   const img = document.querySelector(`img#ccct`);
   // console.log(img);
-  function light(id) { img.src = `uri-{id}${ext}`; }
-  function dark() { img.src = `uri{ext}`; }
+  function light(id) { img.src = `${uri}-${id}${ext}`; }
+  function dark() { img.src = `${uri}${ext}`; }
 
   // Preload the hover images.
-  [...`abcdefghijklmnop`].forEach(id => { new Image().src = `uri-{id}${ext}`; });
+  [...`abcdefghijklmnop`].forEach(id => { new Image().src = `${uri}-${id}${ext}`; });
 
   // Scale the area coords to match the displayed size of the image.
   const areas = document.querySelectorAll(`map[name="ccct-map"] area`);
