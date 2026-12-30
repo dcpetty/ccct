@@ -122,7 +122,8 @@ To embed in [WordPress](https://wordpress.com/), use a **Custom HTML** block:
 
 ```html
 <iframe loading="lazy" src="https://dcpetty.dev/ccct/ccct.html" title="CCCT map" scrolling="no"
-  style="display: block; margin: 0 auto; border: 0; width: 100%; max-width: 666px; height: auto; aspect-ratio: 650 / 842;"></iframe>
+  style="display: block; margin: 0 auto; border: 0; width: 100%; max-width: 666px; height: auto; aspect-ratio: 650 / 842;">
+</iframe>
 ```
 
 <hr>
