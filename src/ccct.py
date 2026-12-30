@@ -2,7 +2,7 @@
 #
 # ccct.py
 #
-# CCCT map on https://sites.google.com/view/coastal-climate-science/explainers.
+# CCCT map on https://coastal-climate.mit.edu/explainers/.
 #
 # Assumptions:
 # - csv_path names a comma-separated file whose first line is a header, with at
@@ -22,20 +22,21 @@
 # - Read and check the rows of csv_path. The .CSV file is never written.
 # - Create a <div> element with other elements, including a <map> element:
 #   <div>
-#     <map name="ccsae-map">
+#     <map name="ccct-map">
 #       <!-- ... -->
 #     </map>
 #     <!-- ... -->
 #   </div>
 # - Create one <area> element within the <map> element per row, for example:
 #   <area shape="rect" coords="135,010,510,060"
-#     href="https://sites.google.com/view/coastal-climate-science/explainers/increasing-co2"
+#     href="https://coastal-climate.mit.edu/explainers/increasing-co2" target="_blank" rel="noopener"
 #     alt="Increasing CO2 in the atmosphere"
 #     onmouseover="light('a')" onmouseout="dark()" onfocus="light('a')" onblur="dark()" />
+#   Each link opens in a new tab or window.
 # - Add an <img> element after the <map> element:
-#   <img id="ccsae" usemap="#ccsae-map" alt="Coastal Climate Science / Activities and Experiments"
+#   <img id="ccct" usemap="#ccct-map" alt="Coastal Climate Change Toolkit"
 #     style="display: block; margin: auto; max-width: 100%; height: auto; background-color: lightcoral;"
-#     src="https://dcpetty.dev/ccsae/images/v2/fseicdace.png" />
+#     src="https://dcpetty.dev/ccct/images/v2/ccct.png" />
 #   The image shrinks to fit a container narrower than it is, keeping its
 #   proportions, but is never enlarged.
 # - Add a <script> element after the <img> element, which:
@@ -82,7 +83,7 @@ COORDS = ('ulx', 'uly', 'lrx', 'lry')
 AREA_TEMPLATE = """\
   <area shape="rect" coords="{coords}"
     href="{href}"
-    alt="{alt}"
+    alt="{alt}" target="_blank" rel="noopener"
     onmouseover="light('{id}')" onmouseout="dark()" onfocus="light('{id}')" onblur="dark()" />"""
 
 # HTML template for the whole document.
