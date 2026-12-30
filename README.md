@@ -1,16 +1,25 @@
 # ccct
 
-Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Toolkit*](https://sites.google.com/view/coastal-climate-science) (CCSAE) [explainers](https://sites.google.com/view/coastal-climate-science/explainers).
+Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Toolkit*](https://coastal-climate.mit.edu/) (CCCT) [explainers](https://coastal-climate.mit.edu/explainers/).
 
 ## Version 0.7
 
-The process of developing this `<div>` is as follows:
+CCSAE is now the [Coastal Climate Change Toolkit](https://coastal-climate.mit.edu/) (CCCT). It started as a copy of the [CCSAE](https://dcpetty.dev/ccsae/) repository. The changes from version 0.6 are:
 
-- Start with the [CCSAE](https://dcpetty.dev/ccsae/) repository.
+- **Name:** CCSAE is now CCCT in file names, the image map, the image ID and the image `alt` text
+- **Repository:** moved from [`ccsae`](https://github.com/dcpetty/ccsae) to [`ccct`](https://github.com/dcpetty/ccct), published at [dcpetty.dev/ccct](https://dcpetty.dev/ccct/); the v1 files are not carried over
+- **Links:** the 15 explainers now point to `coastal-climate.mit.edu` instead of Google Sites, and area `k` (lower left) links to this project
+- **New tabs:** every link opens in a new tab or window
+- **Images:** same artwork, renamed from `fseicdace*.png` to `ccct*.png`; the blank area is now `k` instead of `p`
+- **IDs:** each ID matches its source image, `a.png`–`p.png`
+- **Tab order:** set only by the order of the rows in `data/ccct.csv`: `a b d e f c h j g i m l n o p k`
+- **CSV:** new `file` column naming each area's source image
+- **Copying images:** `src/copy.py` reads the CSV instead of keeping its own list of files
+- **WordPress:** a centered, responsive `<iframe>` snippet is included below
 
 ## Code
 
-The generated `<div>` suitable for embedding in a [Google site](https://sites.google.com/) can be found in raw form [here](https://raw.githubusercontent.com/dcpetty/ccct/refs/heads/main/ccct.html) [ADD NOTE ABOUT <IFRAME IN WP] and is shown below:
+The generated `<div>` suitable for embedding in a [Google site](https://sites.google.com/) can be found in raw form [here](https://raw.githubusercontent.com/dcpetty/ccct/refs/heads/main/ccct.html) and is shown below:
 
 ```html
 <!-- https://dcpetty.dev/ccct/ v0.7 -->
@@ -18,68 +27,68 @@ The generated `<div>` suitable for embedding in a [Google site](https://sites.go
 <map name="ccct-map">
   <area shape="rect" coords="135,010,510,060"
     href="https://coastal-climate.mit.edu/explainers/increasing-co2"
-    alt="Increasing CO2 in the atmosphere"
+    alt="Increasing CO2 in the atmosphere" target="_blank" rel="noopener"
     onmouseover="light('a')" onmouseout="dark()" onfocus="light('a')" onblur="dark()" />
   <area shape="rect" coords="325,105,375,190"
     href="https://coastal-climate.mit.edu/explainers/warmer-air-greenhouse-effect"
-    alt="Warmer air and the greenhouse effect"
+    alt="Warmer air and the greenhouse effect" target="_blank" rel="noopener"
     onmouseover="light('b')" onmouseout="dark()" onfocus="light('b')" onblur="dark()" />
-  <area shape="rect" coords="035,410,185,460"
-    href="https://coastal-climate.mit.edu/explainers/ocean-acidification"
-    alt="Ocean acidification"
-    onmouseover="light('c')" onmouseout="dark()" onfocus="light('c')" onblur="dark()" />
   <area shape="rect" coords="185,205,240,295"
     href="https://coastal-climate.mit.edu/explainers/warmer-ocean"
-    alt="Warmer ocean water"
+    alt="Warmer ocean water" target="_blank" rel="noopener"
     onmouseover="light('d')" onmouseout="dark()" onfocus="light('d')" onblur="dark()" />
   <area shape="rect" coords="325,235,375,320"
     href="https://coastal-climate.mit.edu/explainers/more-water-vapor"
-    alt="More water vapor in the air"
+    alt="More water vapor in the air" target="_blank" rel="noopener"
     onmouseover="light('e')" onmouseout="dark()" onfocus="light('e')" onblur="dark()" />
   <area shape="rect" coords="445,235,495,340"
     href="https://coastal-climate.mit.edu/explainers/melting-glaciers"
-    alt="Melting glaciers and ice sheets"
+    alt="Melting glaciers and ice sheets" target="_blank" rel="noopener"
     onmouseover="light('f')" onmouseout="dark()" onfocus="light('f')" onblur="dark()" />
-  <area shape="rect" coords="530,370,580,475"
-    href="https://coastal-climate.mit.edu/explainers/water-salinity"
-    alt="Regional changes in water salinity"
-    onmouseover="light('g')" onmouseout="dark()" onfocus="light('g')" onblur="dark()" />
+  <area shape="rect" coords="035,410,185,460"
+    href="https://coastal-climate.mit.edu/explainers/ocean-acidification"
+    alt="Ocean acidification" target="_blank" rel="noopener"
+    onmouseover="light('c')" onmouseout="dark()" onfocus="light('c')" onblur="dark()" />
   <area shape="rect" coords="325,400,375,510"
     href="https://coastal-climate.mit.edu/explainers/more-clouds"
-    alt="More clouds and turbulence"
+    alt="More clouds and turbulence" target="_blank" rel="noopener"
     onmouseover="light('h')" onmouseout="dark()" onfocus="light('h')" onblur="dark()" />
-  <area shape="rect" coords="145,510,290,555"
-    href="https://coastal-climate.mit.edu/explainers/sea-level"
-    alt="Rising sea level"
-    onmouseover="light('i')" onmouseout="dark()" onfocus="light('i')" onblur="dark()" />
   <area shape="rect" coords="445,445,495,560"
     href="https://coastal-climate.mit.edu/explainers/water-density"
-    alt="Changes in water density"
+    alt="Changes in water density" target="_blank" rel="noopener"
     onmouseover="light('j')" onmouseout="dark()" onfocus="light('j')" onblur="dark()" />
-  <area shape="rect" coords="080,625,240,675"
-    href="https://coastal-climate.mit.edu/explainers/poor-water-quality"
-    alt="Harmful algal blooms (HABs)"
-    onmouseover="light('k')" onmouseout="dark()" onfocus="light('k')" onblur="dark()" />
+  <area shape="rect" coords="530,370,580,475"
+    href="https://coastal-climate.mit.edu/explainers/water-salinity"
+    alt="Regional changes in water salinity" target="_blank" rel="noopener"
+    onmouseover="light('g')" onmouseout="dark()" onfocus="light('g')" onblur="dark()" />
+  <area shape="rect" coords="145,510,290,555"
+    href="https://coastal-climate.mit.edu/explainers/sea-level"
+    alt="Rising sea level" target="_blank" rel="noopener"
+    onmouseover="light('i')" onmouseout="dark()" onfocus="light('i')" onblur="dark()" />
   <area shape="rect" coords="270,565,435,610"
     href="https://coastal-climate.mit.edu/explainers/extreme-weather"
-    alt="Extreme and changing weather"
+    alt="Extreme and changing weather" target="_blank" rel="noopener"
+    onmouseover="light('m')" onmouseout="dark()" onfocus="light('m')" onblur="dark()" />
+  <area shape="rect" coords="080,625,240,675"
+    href="https://coastal-climate.mit.edu/explainers/poor-water-quality"
+    alt="Harmful algal blooms (HABs)" target="_blank" rel="noopener"
     onmouseover="light('l')" onmouseout="dark()" onfocus="light('l')" onblur="dark()" />
   <area shape="rect" coords="450,625,620,670"
     href="https://coastal-climate.mit.edu/explainers/ocean-circulation"
-    alt="Changes to Atlantic Ocean circulation"
-    onmouseover="light('m')" onmouseout="dark()" onfocus="light('m')" onblur="dark()" />
+    alt="Changes to Atlantic Ocean circulation" target="_blank" rel="noopener"
+    onmouseover="light('n')" onmouseout="dark()" onfocus="light('n')" onblur="dark()" />
   <area shape="rect" coords="050,750,315,795"
     href="https://coastal-climate.mit.edu/explainers/effects-on-marine-life"
-    alt="Harm to marine life"
-    onmouseover="light('n')" onmouseout="dark()" onfocus="light('n')" onblur="dark()" />
+    alt="Harm to marine life" target="_blank" rel="noopener"
+    onmouseover="light('o')" onmouseout="dark()" onfocus="light('o')" onblur="dark()" />
   <area shape="rect" coords="365,785,630,830"
     href="https://coastal-climate.mit.edu/explainers/effects-on-human-life"
-    alt="Harm to human and terrestrial life"
-    onmouseover="light('o')" onmouseout="dark()" onfocus="light('o')" onblur="dark()" />
+    alt="Harm to human and terrestrial life" target="_blank" rel="noopener"
+    onmouseover="light('p')" onmouseout="dark()" onfocus="light('p')" onblur="dark()" />
   <area shape="rect" coords="010,800,210,840"
     href="https://dcpetty.dev/ccct/"
-    alt="Source repository for code and images"
-    onmouseover="light('p')" onmouseout="dark()" onfocus="light('p')" onblur="dark()" />
+    alt="Source repository for code and images" target="_blank" rel="noopener"
+    onmouseover="light('k')" onmouseout="dark()" onfocus="light('k')" onblur="dark()" />
 </map>
 <img id="ccct" usemap="#ccct-map" alt="Coastal Climate Change Toolkit"
   style="display: block; margin: auto; max-width: 100%; height: auto; background-color: lightcoral;"
@@ -92,7 +101,7 @@ The generated `<div>` suitable for embedding in a [Google site](https://sites.go
   function dark() { img.src = `${uri}${ext}`; }
 
   // Preload the hover images.
-  [...`abcdefghijklmnop`].forEach(id => { new Image().src = `${uri}-${id}${ext}`; });
+  [...`abdefchjgimlnopk`].forEach(id => { new Image().src = `${uri}-${id}${ext}`; });
 
   // Scale the area coords to match the displayed size of the image.
   const areas = document.querySelectorAll(`map[name="ccct-map"] area`);
@@ -109,6 +118,21 @@ The generated `<div>` suitable for embedding in a [Google site](https://sites.go
 </div>
 ```
 
+To embed in [WordPress](https://wordpress.com/), use a **Custom HTML** block:
+
+```html
+<iframe loading="lazy" src="https://dcpetty.dev/ccct/ccct.html" title="CCCT map" scrolling="no"
+  style="display: block; margin: 0 auto; border: 0; width: 100%; max-width: 666px; height: auto; aspect-ratio: 650 / 842;"></iframe>
+```
+
 <hr>
 
-[&#128279; permalink](https://dcpetty.github.io/ccct/) and [&#128297; repository](https://github.com/dcpetty/ccct/) for this page.
+<div style="display: flex; flex-direction: row; justify-content: space-around; margin: 0 10%;">
+<a href="https://dcpetty.github.io/ccct/">&#128279; permalink</a> 
+<a href="https://github.com/dcpetty/ccct">&#128230; repository</a> 
+<!-- 
+PERMALINK: https://dcpetty.github.io/mit-app-inventor/REPO/
+REPOSITORY: https://github.com/dcpetty/mit-app-inventor/tree/main/REPO
+MIT APP INVENTOR: https://code.appinventor.mit.edu/?repo=https://raw.githubusercontent.com/dcpetty/mit-app-inventor/refs/heads/main/REPO/REPO.aia
+-->
+</div>
