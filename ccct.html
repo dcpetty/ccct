@@ -40,7 +40,7 @@
   <area shape="rect" coords="145,510,290,555"
     href="https://coastal-climate.mit.edu/explainers/sea-level"
     alt="Rising sea level" target="_blank" rel="noopener"
-    onmouseover="light('I')" onmouseout="dark()" onfocus="light('I')" onblur="dark()" />
+    onmouseover="light('i')" onmouseout="dark()" onfocus="light('i')" onblur="dark()" />
   <area shape="rect" coords="270,565,435,610"
     href="https://coastal-climate.mit.edu/explainers/extreme-weather"
     alt="Extreme and changing weather" target="_blank" rel="noopener"
@@ -77,7 +77,7 @@
   function dark() { img.src = `${uri}${ext}`; }
 
   // Preload the hover images.
-  [...`abdefchjgImlnopk`].forEach(id => { new Image().src = `${uri}-${id}${ext}`; });
+  [...`abdefchjgimlnopk`].forEach(id => { new Image().src = `${uri}-${id}${ext}`; });
 
   // Scale the area coords to match the displayed size of the image.
   const areas = document.querySelectorAll(`map[name="ccct-map"] area`);
