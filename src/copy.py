@@ -24,19 +24,20 @@ data = {
             # - The 2nd corresponds to f"{image_base}-b{ext}"
             # ...
             # - The 16th corresponds to f"{image_base}-p{ext}"
+            # NB: These are ordered in the correct tab order for the map
             [ l for l in """
 a.png
 b.png
-c.png
 d.png
 e.png
 f.png
 g.png
+c.png
 h.png
-i.png
 j.png
-l.png
+i.png
 m.png
+l.png
 n.png
 o.png
 p.png
