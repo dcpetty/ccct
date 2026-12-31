@@ -39,6 +39,22 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
 <pre><span style="color: green; user-select: none;">% </span>python3 ./src/copy.py -c ./data/ccct.csv -i ccct.png \
     -s ./data/images/v2/ -d ./images/v2/</pre>
 
+<pre><span style="color: green; user-select: none;">% </span>python3 ./src/copy.py --help
+usage: copy.py [-?] [--version] -c CSV -i FILENAME [-s FROM_DIR] [-d TO_DIR]
+               [-n]
+
+Copy base image and an image for each row of CSV from source directory to
+destination directory.
+
+options:
+  -?, --help             show this help message and exit
+  --version              show program's version number and exit
+  -c, --csv CSV          path to the CSV file
+  -i, --images FILENAME  name of the base image file in source directory
+  -s, --source FROM_DIR  directory of source images (default: data)
+  -d, --dest TO_DIR      destination directory (default: images)
+  -n, --dry-run          list the copies without making them</pre>
+
 - Use `ccct.py` to generate HTML image map from CSV using images at IMAGES_URI.
   - `-c`, `--csv`: the CSV file (required)
   - `-i`, `--images`: the file name, not a path, of BASE\_IMAGE (required)
@@ -50,6 +66,19 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
 
 <pre><span style="color: green; user-select: none;">% </span>python3 ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
     -u https://dcpetty.dev/ccct/images/v2/ -o ./ccct.html</pre>
+
+<pre><span style="color: green; user-select: none;">% </span>python3 ./src/ccct.py --help
+usage: ccct.py [-?] [--version] -c CSV -i FILENAME -u URI [-o OUTPUT]
+
+Write the HTML image map for the areas in a CSV file.
+
+options:
+  -?, --help             show this help message and exit
+  --version              show program's version number and exit
+  -c, --csv CSV          path to the CSV file
+  -i, --images FILENAME  file name of the base image
+  -u, --uri URI          URI of the directory of images
+  -o, --output OUTPUT    HTML file to write (default: STDOUT)</pre>
 
 ## Version 0.7
 
