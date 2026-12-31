@@ -61,7 +61,7 @@ options:
   - `-u`, `--uri`: IMAGES\_URI, the web address of the folder holding the copied images (required)
   - `-o`, `--output`: the HTML file to write (default: STDOUT)
   - `-?`, `--help`: show help (quote `'-?'` in zsh); `--version`: show the version
-  - The HTML contains the image map, the image, and the script that highlights areas, preloads images and resizes the areas
+  - The HTML contains the image map, the image, and the script that highlights areas, preloads images, and resizes the areas &mdash; the script preload code *requires* that IDs in the CSV are a single character
   - The `file` column is ignored
 
 <pre><span style="color: green; user-select: none;">% </span>python3 ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
