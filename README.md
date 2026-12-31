@@ -2,6 +2,37 @@
 
 Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Toolkit*](https://coastal-climate.mit.edu/) (CCCT) [explainers](https://coastal-climate.mit.edu/explainers/).
 
+<p style="width: 50%; margin: auto; border: thin solid rebeccapurple;">
+<iframe loading="lazy" src="https://dcpetty.dev/ccct/ccct.html" title="CCCT map" scrolling="no"
+  style="display: block; margin: 0 auto; border: 0; width: 100%; max-width: 666px; height: auto; aspect-ratio: 650 / 842;">
+</iframe>
+</p>
+
+## To use this [repo](https://github.com/dcpetty/ccct)
+
+- Get the repo with `% git clone git@github.com:dcpetty/ccct.git`.
+
+> Using this repo as an example, the BASE\_IMAGE file is `ccct.png`, the CSV file is `./data/ccct.csv`, the SOURCE\_DIR is `./data/images/v2/`, the DEST\_DIR is `./images/v2/`, the IMAGES\_URI is `https://dcpetty.dev/ccct/images/v2/`, and the generated HTML files is `./ccct.html`.
+
+- Create a base image for the image [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map) with image copies highlighting clickable regions and put them in SOURCE_DIR (*e.g.* `./data/images/v2/`).
+- Create a CSV file (*e.g.* `./data/ccct.csv`) with columns: `id,ulx,uly,lrx,lry,uri,alt,file` as follows:
+  - [FILL IN DESCRIPTIONS]
+- Use `copy.py` to copy files listed in CSV with BASE\_IMAGE from SOURCE\_DIR to DEST\_DIR. 
+  - [FILL IN DESCRIPTIONS]
+
+```bash
+% python3 ./src/copy.py -c ./data/ccct.csv -i ccct.png \
+    -s ./data/images/v2/ -d ./images/v2/
+```
+
+- Use `ccct.py` to generate HTML listed in CSV linked to IMAGES\_URI with BASE\_IMAGE output to HTML.
+  - [FILL IN DESCRIPTIONS]
+
+```bash
+% python3 ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
+    -u https://dcpetty.dev/ccct/images/v2/ -o ./ccct.html
+```
+
 ## Version 0.7
 
 CCSAE is now the [Coastal Climate Change Toolkit](https://coastal-climate.mit.edu/) (CCCT). It started as a copy of the [CCSAE](https://dcpetty.dev/ccsae/) repository. The changes from version 0.6 are:
