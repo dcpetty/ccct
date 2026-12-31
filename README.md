@@ -10,28 +10,46 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
 
 ## To use this [repo](https://github.com/dcpetty/ccct)
 
-- Get the repo with `% git clone git@github.com:dcpetty/ccct.git`.
+- Get the repo with:
 
-> Using this repo as an example, the BASE\_IMAGE file is `ccct.png`, the CSV file is `./data/ccct.csv`, the SOURCE\_DIR is `./data/images/v2/`, the DEST\_DIR is `./images/v2/`, the IMAGES\_URI is `https://dcpetty.dev/ccct/images/v2/`, and the generated HTML files is `./ccct.html`.
+<pre><span style="color: green; user-select: none;">%</span> git clone https://github.com/dcpetty/ccct.git</pre>
 
-- Create a base image for the image [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map) with image copies highlighting clickable regions and put them in SOURCE_DIR (*e.g.* `./data/images/v2/`).
+> Using this repo as an example, the BASE\_IMAGE file is `ccct.png`, the CSV file is `./data/ccct.csv`, the SOURCE\_DIR is `./data/images/v2/`, the DEST\_DIR is `./images/v2/`, the IMAGES\_URI is `https://dcpetty.dev/ccct/images/v2/`, and the generated HTML file is `./ccct.html`.
+
+- Create a base image for the image [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map), plus one same-sized copy per clickable region with that region highlighted, and put them in SOURCE_DIR (*e.g.* `./data/images/v2/`).
 - Create a CSV file (*e.g.* `./data/ccct.csv`) with columns: `id,ulx,uly,lrx,lry,uri,alt,file` as follows:
-  - [FILL IN DESCRIPTIONS]
-- Use `copy.py` to copy files listed in CSV with BASE\_IMAGE from SOURCE\_DIR to DEST\_DIR. 
-  - [FILL IN DESCRIPTIONS]
+  - `id`: a single character that is unique to the area, and names its copied image (*e.g.* `a` gives `ccct-a.png`)
+  - `ulx`, `uly`: the upper-left corner of the rectangle, in pixels of the full-size image, measured from its upper-left corner
+  - `lrx`, `lry`: the lower-right corner, which must be to the right of and below the upper-left corner
+  - `uri`: the link to open when the area is clicked
+  - `alt`: a description of the link, read by screen readers
+  - `file`: the name of the area's highlight image in SOURCE\_DIR; if blank, `{id}.png` (using the BASE\_IMAGE extension)
+  - Row order sets the keyboard tab order, and where areas overlap, the earlier row wins
+- Use `copy.py` to copy BASE_IMAGE, and the highlight images listed in CSV, from SOURCE\_DIR to DEST\_DIR. 
+  - `-c`, `--csv`: the CSV file (required)
+  - `-i`, `--images`: the file name, not a path, of BASE\_IMAGE in SOURCE\_DIR (required)
+  - `-s`, `--source`: SOURCE\_DIR (default: `data` in the repo)
+  - `-d`, `--dest`: DEST\_DIR, created if needed (default: `images` in the repo)
+  - `-n`, `--dry-run`: list the copies without making them
+  - `-?`, `--help`: show help (quote `'-?'` in zsh); `--version`: show the version
+  - BASE\_IMAGE keeps its name, and each highlight image is copied as `ccct-{id}.png`
+  - If any source file is missing, nothing is copied
+  - Commit and push DEST\_DIR so that images appear at IMAGES\_URI
 
-```bash
-% python3 ./src/copy.py -c ./data/ccct.csv -i ccct.png \
-    -s ./data/images/v2/ -d ./images/v2/
-```
+<pre><span style="color: green; user-select: none;">%</span> python ./src/copy.py -c ./data/ccct.csv -i ccct.png \
+    -s ./data/images/v2/ -d ./images/v2/</pre>
 
-- Use `ccct.py` to generate HTML listed in CSV linked to IMAGES\_URI with BASE\_IMAGE output to HTML.
-  - [FILL IN DESCRIPTIONS]
+- Use `ccct.py` to generate HTML image map from CSV using images at IMAGES_URI to output to HTML.
+  - `-c`, `--csv`: the CSV file (required)
+  - `-i`, `--images`: the file name, not a path, of BASE\_IMAGE (required)
+  - `-u`, `--uri`: IMAGES\_URI, the web address of the folder holding the copied images (required)
+  - `-o`, `--output`: the HTML file to write (default: STDOUT)
+  - `-?`, `--help`: show help (quote `'-?'` in zsh); `--version`: show the version
+  - The HTML contains the image map, the image, and the script that highlights areas, preloads images and resizes the areas
+  - The `file` column is ignored
 
-```bash
-% python3 ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
-    -u https://dcpetty.dev/ccct/images/v2/ -o ./ccct.html
-```
+<pre><span style="color: green; user-select: none;">%</span> python ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
+    -u https://dcpetty.dev/ccct/images/v2/ -o ./ccct.html</pre>
 
 ## Version 0.7
 
