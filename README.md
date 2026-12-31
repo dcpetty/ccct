@@ -64,6 +64,8 @@ CCSAE is now the [Coastal Climate Change Toolkit](https://coastal-climate.mit.ed
 - **Tab order:** set only by the order of the rows in `data/ccct.csv`: `a b d e f c h j g i m l n o p k`
 - **CSV:** new `file` column naming each area's source image
 - **Copying images:** `src/copy.py` reads the CSV instead of keeping its own list of files
+- **Python:** *completely* rewrote `copy.py` and `ccct.py` to facilitate build process with command-line options
+- **Documentation:** added documentation as front matter to this [README](https://dcpetty.dev/ccct/).
 - **WordPress:** a centered, responsive `<iframe>` snippet is included below
 
 ## Code
