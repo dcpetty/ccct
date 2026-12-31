@@ -8,13 +8,13 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
 </iframe>
 </p>
 
-## To use this [repo](https://github.com/dcpetty/ccct)
+## To use this [repository](https://github.com/dcpetty/ccct)
 
-- Get the repo with:
+- Get the repository with:
 
-<pre><span style="color: green; user-select: none;">%</span> git clone https://github.com/dcpetty/ccct.git</pre>
+<pre><span style="color: green; user-select: none;">% </span>git clone https://github.com/dcpetty/ccct.git</pre>
 
-> Using this repo as an example, the BASE\_IMAGE file is `ccct.png`, the CSV file is `./data/ccct.csv`, the SOURCE\_DIR is `./data/images/v2/`, the DEST\_DIR is `./images/v2/`, the IMAGES\_URI is `https://dcpetty.dev/ccct/images/v2/`, and the generated HTML file is `./ccct.html`.
+> Using this repository as an example, the BASE\_IMAGE file is `ccct.png`, the CSV file is `./data/ccct.csv`, the SOURCE\_DIR is `./data/images/v2/`, the DEST\_DIR is `./images/v2/`, the IMAGES\_URI is `https://dcpetty.dev/ccct/images/v2/`, and the generated HTML file is `./ccct.html`.
 
 - Create a base image for the image [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map), plus one same-sized copy per clickable region with that region highlighted, and put them in SOURCE_DIR (*e.g.* `./data/images/v2/`).
 - Create a CSV file (*e.g.* `./data/ccct.csv`) with columns: `id,ulx,uly,lrx,lry,uri,alt,file` as follows:
@@ -36,7 +36,7 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
   - If any source file is missing, nothing is copied
   - Commit and push DEST\_DIR so that images appear at IMAGES\_URI
 
-<pre><span style="color: green; user-select: none;">%</span> python3 ./src/copy.py -c ./data/ccct.csv -i ccct.png \
+<pre><span style="color: green; user-select: none;">% </span>python3 ./src/copy.py -c ./data/ccct.csv -i ccct.png \
     -s ./data/images/v2/ -d ./images/v2/</pre>
 
 - Use `ccct.py` to generate HTML image map from CSV using images at IMAGES_URI to output to HTML.
@@ -48,7 +48,7 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
   - The HTML contains the image map, the image, and the script that highlights areas, preloads images and resizes the areas
   - The `file` column is ignored
 
-<pre><span style="color: green; user-select: none;">%</span> python3 ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
+<pre><span style="color: green; user-select: none;">% </span>python3 ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
     -u https://dcpetty.dev/ccct/images/v2/ -o ./ccct.html</pre>
 
 ## Version 0.7
