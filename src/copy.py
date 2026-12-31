@@ -104,7 +104,7 @@ class OptionParser(argparse.ArgumentParser):
                           version=f'%(prog)s {VERSION}')
 
     def error(self, message):
-        sys.stderr.write(f"{self.prog}: error: {message}\n\n")
+        sys.stderr.write(f"\n{self.prog} error: {message}\n\n")
         self.print_help(sys.stderr)
         self.exit(2)
 
