@@ -39,7 +39,7 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
 <pre><span style="color: green; user-select: none;">% </span>python3 ./src/copy.py -c ./data/ccct.csv -i ccct.png \
     -s ./data/images/v2/ -d ./images/v2/</pre>
 
-- Use `ccct.py` to generate HTML image map from CSV using images at IMAGES_URI to output to HTML.
+- Use `ccct.py` to generate HTML image map from CSV using images at IMAGES_URI.
   - `-c`, `--csv`: the CSV file (required)
   - `-i`, `--images`: the file name, not a path, of BASE\_IMAGE (required)
   - `-u`, `--uri`: IMAGES\_URI, the web address of the folder holding the copied images (required)
