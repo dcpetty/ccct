@@ -107,7 +107,7 @@ AREA_TEMPLATE = """\
   <area shape="rect" coords="{coords}"
     href="{href}"
     alt="{alt}" target="_blank" rel="noopener"
-    onmouseover="light('{id}')" onmouseout="dark()" onfocus="light('{id}')" onblur="dark()" />"""
+    onmouseover="show('{id}')" onmouseout="reset()" onfocus="show('{id}')" onblur="reset()" />"""
 
 # HTML template for the whole document.
 DOC_TEMPLATE = """\
@@ -123,8 +123,8 @@ DOC_TEMPLATE = """\
   const uri = `{uri}`, ext = `{ext}`;
   const img = document.querySelector(`img#ccct`);
   // console.log(img);
-  function light(id) {{ img.src = `${{uri}}-${{id}}${{ext}}`; }}
-  function dark() {{ img.src = `${{uri}}${{ext}}`; }}
+  function show(id) {{ img.src = `${{uri}}-${{id}}${{ext}}`; }}
+  function reset() {{ img.src = `${{uri}}${{ext}}`; }}
 
   // Preload the hover images.
   [...`{ids}`].forEach(id => {{ new Image().src = `${{uri}}-${{id}}${{ext}}`; }});
