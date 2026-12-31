@@ -36,7 +36,7 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
   - If any source file is missing, nothing is copied
   - Commit and push DEST\_DIR so that images appear at IMAGES\_URI
 
-<pre><span style="color: green; user-select: none;">%</span> python ./src/copy.py -c ./data/ccct.csv -i ccct.png \
+<pre><span style="color: green; user-select: none;">%</span> python3 ./src/copy.py -c ./data/ccct.csv -i ccct.png \
     -s ./data/images/v2/ -d ./images/v2/</pre>
 
 - Use `ccct.py` to generate HTML image map from CSV using images at IMAGES_URI to output to HTML.
@@ -48,7 +48,7 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
   - The HTML contains the image map, the image, and the script that highlights areas, preloads images and resizes the areas
   - The `file` column is ignored
 
-<pre><span style="color: green; user-select: none;">%</span> python ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
+<pre><span style="color: green; user-select: none;">%</span> python3 ./src/ccct.py -c ./data/ccct.csv -i ccct.png \
     -u https://dcpetty.dev/ccct/images/v2/ -o ./ccct.html</pre>
 
 ## Version 0.7
