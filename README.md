@@ -16,8 +16,8 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
 
 > Using this repository as an example (with `${PWD}` as `ccct`), the BASE\_IMAGE file is `ccct.png`, the CSV file is `./data/ccct.csv`, the SOURCE\_DIR is `./data/images/v2/`, the DEST\_DIR is `./images/v2/`, the IMAGES\_URI is `https://dcpetty.dev/ccct/images/v2/`, and the generated HTML file is `./ccct.html`.
 
-- Create a base image for the image [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map), plus one same-sized copy per clickable region with that region highlighted, and put them in SOURCE_DIR (*e.g.* `./data/images/v2/`).
-- Create a CSV file (*e.g.* `./data/ccct.csv`) with columns: `id,ulx,uly,lrx,lry,uri,alt,file` as follows:
+- Create a base image for the image [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map), plus one same-sized copy per clickable region with that region highlighted, and put them in SOURCE\_DIR.
+- Create a CSV file with columns: `id,ulx,uly,lrx,lry,uri,alt,file` as follows:
   - `id`: a single character that is unique to the area, and names its copied image (*e.g.* `a` gives `ccct-a.png`)
   - `ulx`, `uly`: the upper-left corner of the rectangle, in pixels of the full-size image, measured from its upper-left corner
   - `lrx`, `lry`: the lower-right corner, which must be to the right of and below the upper-left corner
@@ -25,7 +25,7 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
   - `alt`: a description of the link, read by screen readers
   - `file`: the name of the area's highlight image in SOURCE\_DIR; if blank, `{id}.png` (using the BASE\_IMAGE extension)
   - Row order sets the keyboard tab order, and where areas overlap, the earlier row wins
-- Use `copy.py` to copy BASE_IMAGE, and the highlight images listed in CSV, from SOURCE\_DIR to DEST\_DIR. 
+- Use `copy.py` to copy BASE\_IMAGE, and the highlight images listed in CSV, from SOURCE\_DIR to DEST\_DIR. 
   - `-c`, `--csv`: the CSV file (required)
   - `-i`, `--images`: the file name, not a path, of BASE\_IMAGE in SOURCE\_DIR (required)
   - `-s`, `--source`: SOURCE\_DIR (default: `data` in the repo)
