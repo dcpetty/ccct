@@ -175,7 +175,9 @@ if __name__ == '__main__':
     )
     argv = sys.argv
     if is_idle or is_pycharm or is_jupyter:     # testing
-        argv = ['copy.py', '-c', '../data/ccct.csv', '-i', 'ccct.png',
-                '-s', '../data/images',
-                '-d', '../images/v2', '-n', ]
+        argv = [
+            'copy.py', '-c', '../data/ccct.csv', '-i', 'ccct.png',
+            '-s', '../data/images/v2',
+            '-d', '../images/v2', '-n',
+        ]
     main(argv)

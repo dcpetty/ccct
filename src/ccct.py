@@ -283,7 +283,8 @@ if __name__ == '__main__':
     )
     argv = sys.argv
     if is_idle or is_pycharm or is_jupyter:     # testing
-        argv = ['ccct.py', '-c', '../data/ccct.csv', '-i', 'ccct.png',
-                '-u', 'https://dcpetty.dev/ccct/images/v2/',
-                ]
+        argv = [
+            'ccct.py', '-c', '../data/ccct.csv', '-i', 'ccct.png',
+            '-u', 'https://dcpetty.dev/ccct/images/v2/',
+        ]
     main(argv)
