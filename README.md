@@ -14,7 +14,7 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
 
 <pre><span style="color: green; user-select: none;">% </span>git clone https://github.com/dcpetty/ccct.git</pre>
 
-> Using this repository as an example, the BASE\_IMAGE file is `ccct.png`, the CSV file is `./data/ccct.csv`, the SOURCE\_DIR is `./data/images/v2/`, the DEST\_DIR is `./images/v2/`, the IMAGES\_URI is `https://dcpetty.dev/ccct/images/v2/`, and the generated HTML file is `./ccct.html`.
+> Using this repository as an example (with `${PWD}` as `ccct`), the BASE\_IMAGE file is `ccct.png`, the CSV file is `./data/ccct.csv`, the SOURCE\_DIR is `./data/images/v2/`, the DEST\_DIR is `./images/v2/`, the IMAGES\_URI is `https://dcpetty.dev/ccct/images/v2/`, and the generated HTML file is `./ccct.html`.
 
 - Create a base image for the image [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map), plus one same-sized copy per clickable region with that region highlighted, and put them in SOURCE_DIR (*e.g.* `./data/images/v2/`).
 - Create a CSV file (*e.g.* `./data/ccct.csv`) with columns: `id,ulx,uly,lrx,lry,uri,alt,file` as follows:
