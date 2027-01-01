@@ -202,16 +202,15 @@ def document(rows, image, uri):
 
 def write_html(csv_path, image, uri, output):
     """Read the .CSV file at csv_path and write the .HTML to the file at output,
-    or to STDOUT if output is None."""
+    or to STDOUT if output is 'STDOUT'."""
     # Build the whole document first, so that a bad .CSV file leaves any
     # existing .HTML file untouched.
     html_doc = document(read_rows(csv_path), image, uri)
     # Report to STDERR, leaving STDOUT for HTML.
-    if output is None:
-        print("Writing STDOUT...", file=sys.stderr)
+    print(f"Writing {output}...", file=sys.stderr)
+    if output == 'STDOUT':
         sys.stdout.write(html_doc)
         return
-    print(f"Writing {output}...", file=sys.stderr)
     with open(output, 'w', encoding='utf-8') as f:
         f.write(html_doc)
 
@@ -253,24 +252,27 @@ def main(argv):
             max_help_position=30)
 
     parser = OptionParser(description=description, formatter_class=formatter)
-    # SUPPRESS keeps "(default: None)" out of the help.
-    parser.add_argument('-c', '--csv', metavar='CSV', dest='csv_path',
-                        required=True, default=argparse.SUPPRESS,
-                        help='path to the CSV file')
-    parser.add_argument('-i', '--images', metavar='FILENAME', dest='image',
-                        type=filename, required=True,
-                        default=argparse.SUPPRESS,
-                        help='file name of the base image')
-    parser.add_argument('-u', '--uri', metavar='URI', required=True,
-                        default=argparse.SUPPRESS,
-                        help='URI of the directory of images')
-    parser.add_argument('-o', '--output', metavar='OUTPUT',
-                        default=argparse.SUPPRESS,
-                        help='HTML file to write (default: STDOUT)')
+    # SUPPRESS keeps "(default: None)" out of the help for required options.
+    required = argparse.SUPPRESS
+    arguments = [
+        # c1, c2, metavar, dest, type, default, help
+        ('-c', '--csv', 'CSV', 'csv_path', str, required,
+         'path to the CSV file'),
+        ('-i', '--images', 'FILENAME', 'image', filename, required,
+         'file name of the base image'),
+        ('-u', '--uri', 'URI', 'uri', str, required,
+         'URI of the directory of images'),
+        ('-o', '--output', 'OUTPUT', 'output', str, 'STDOUT',
+         'HTML file to write'),
+    ]
+    for c1, c2, metavar, dest, kind, default, text in arguments:
+        parser.add_argument(c1, c2, metavar=metavar, dest=dest, type=kind,
+                            default=default, required=default is required,
+                            help=text)
 
     ns = parser.parse_args(args=argv[1:])
     try:
-        write_html(ns.csv_path, ns.image, ns.uri, getattr(ns, 'output', None))
+        write_html(**vars(ns))
     except (OSError, ValueError) as e:
         parser.error(str(e))
 
