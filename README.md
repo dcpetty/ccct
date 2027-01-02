@@ -30,11 +30,10 @@ Files for generating [HTML](./ccct.html) to go with [*Coastal Climate Change Too
   - `-i`, `--images`: the file name, not a path, of BASE\_IMAGE in SOURCE\_DIR (required)
   - `-s`, `--source`: SOURCE\_DIR (default: `data` in the repo)
   - `-d`, `--dest`: DEST\_DIR, created if needed (default: `images` in the repo)
-  - `-n`, `--dry-run`: list the copies without making them
+  - `-n`, `--dry-run`: list the copies without actually copying them
   - `-?`, `--help`: show help (quote `'-?'` in zsh); `--version`: show the version
   - BASE\_IMAGE keeps its name, and each highlight image is copied as `ccct-{id}.png`
   - If any source file is missing, nothing is copied
-  - Commit and push DEST\_DIR so that images appear at IMAGES\_URI
 
 <pre><span style="color: green; user-select: none;">% </span>python3 ./src/copy.py -c ./data/ccct.csv -i ccct.png \
     -s ./data/images/v2/ -d ./images/v2/</pre>
@@ -55,6 +54,7 @@ options:
   -d, --dest TO_DIR      destination directory (default: images)
   -n, --dry-run          list the copies without making them</pre>
 
+- Commit and push DEST\_DIR so that images appear at IMAGES\_URI
 - Use `ccct.py` to generate HTML image map from CSV using images at IMAGES_URI.
   - `-c`, `--csv`: the CSV file (required)
   - `-i`, `--images`: the file name, not a path, of BASE\_IMAGE (required)

@@ -126,7 +126,7 @@ DOC_TEMPLATE = """\
   function show(id) {{ img.src = `${{uri}}-${{id}}${{ext}}`; }}
   function reset() {{ img.src = `${{uri}}${{ext}}`; }}
 
-  // Preload the hover images.
+  // Preload the hover images. IDs are in tab order.
   [...`{ids}`].forEach(id => {{ new Image().src = `${{uri}}-${{id}}${{ext}}`; }});
 
   // Scale the area coords to match the displayed size of the image.
